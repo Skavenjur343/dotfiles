@@ -27,6 +27,9 @@ format = "[$symbol$branch]($style) "
 [git_status]
 style = "rose"
 format = "([$all_status$ahead_behind]($style) )"
+modified  = "!${count}"
+untracked = "?${count}"
+staged    = "+${count}"
 
 [cmd_duration]
 min_time = 2000
