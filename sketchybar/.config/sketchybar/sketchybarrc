@@ -21,10 +21,13 @@ sketchybar --default \
   icon.padding_left=10 icon.padding_right=4 \
   label.padding_left=4 label.padding_right=10
 
-# Little pink heart on the far left
-sketchybar --add item heart left \
-  --set heart icon=$'\uf004' icon.color=$PINK label.drawing=off \
-        background.drawing=off icon.padding_right=6
+# Sylveon sprite on the far left
+sketchybar --add item sprite left \
+  --set sprite icon.drawing=off label.drawing=off \
+        background.drawing=on background.color=0x00000000 \
+        background.image="$CONFIG_DIR/icons/sylveon.png" \
+        background.image.scale=0.25 \
+        width=34 padding_right=6
 
 # AeroSpace workspaces
 sketchybar --add event aerospace_workspace_change
