@@ -1,0 +1,38 @@
+palette = "sylveon"
+add_newline = true
+format = """
+$directory$git_branch$git_status$cmd_duration
+$character"""
+
+[palettes.sylveon]
+sky   = "#8fd3fe"
+pink  = "#f7a8d0"
+lilac = "#c8b6ff"
+mint  = "#a6e8c8"
+cream = "#ffe3a3"
+rose  = "#ff8fa3"
+muted = "#6b7394"
+
+[directory]
+style = "bold sky"
+truncation_length = 3
+truncate_to_repo = true
+format = "[\uf07b $path]($style) "
+
+[git_branch]
+symbol = "\ue0a0 "
+style = "pink"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "rose"
+format = "([$all_status$ahead_behind]($style) )"
+
+[cmd_duration]
+min_time = 2000
+style = "cream"
+format = "[took $duration]($style)"
+
+[character]
+success_symbol = "[❯](bold pink)"
+error_symbol   = "[❯](bold rose)"
