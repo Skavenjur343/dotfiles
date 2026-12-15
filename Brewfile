@@ -52,6 +52,8 @@ brew "gnupg"
 brew "grep"
 # Improved top (interactive process viewer)
 brew "htop"
+# Tools and libraries to manipulate images in select formats
+brew "imagemagick"
 # GNU utilities for networking
 brew "inetutils"
 # Interpreted, interactive, object-oriented programming language
@@ -130,12 +132,16 @@ cask "font-jetbrains-mono"
 cask "font-jetbrains-mono-nerd-font"
 # Free and open-source media player
 cask "iina"
+# Keyboard customiser
+cask "karabiner-elements"
 # GPU-based terminal emulator
 cask "kitty"
 # Open-source cross-platform alternative to AirDrop
 cask "localsend"
 # Replacement for Docker Desktop
 cask "orbstack"
+# Control your tools with a few keystrokes
+cask "raycast"
 # Tool to reverse the direction of scrolling
 cask "scroll-reverser"
 # Instant messaging application focusing on security
