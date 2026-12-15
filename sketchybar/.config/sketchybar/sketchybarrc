@@ -55,4 +55,26 @@ sketchybar --add item battery right \
   --set battery update_freq=120 icon.color=$SKY script="$PLUGIN_DIR/battery.sh" \
   --subscribe battery system_woke power_source_change
 
+# Spotify mini player: prev | song (click = play/pause, scroll = volume) | next
+sketchybar --add event spotify_change com.spotify.client.PlaybackStateChanged
+
+sketchybar --add item spotify.next right \
+  --set spotify.next drawing=off icon=$'\uf051' icon.color=$SKY \
+        label.drawing=off background.drawing=off \
+        icon.padding_left=6 icon.padding_right=10 \
+        click_script="osascript -e 'tell application \"Spotify\" to next track'"
+
+sketchybar --add item spotify right \
+  --set spotify update_freq=5 drawing=off \
+        label.max_chars=40 scroll_texts=on \
+        script="$PLUGIN_DIR/spotify.sh" \
+        click_script="osascript -e 'tell application \"Spotify\" to playpause'" \
+  --subscribe spotify spotify_change mouse.scrolled
+
+sketchybar --add item spotify.prev right \
+  --set spotify.prev drawing=off icon=$'\uf048' icon.color=$SKY \
+        label.drawing=off background.drawing=off \
+        icon.padding_left=10 icon.padding_right=6 \
+        click_script="osascript -e 'tell application \"Spotify\" to previous track'"
+
 sketchybar --update
