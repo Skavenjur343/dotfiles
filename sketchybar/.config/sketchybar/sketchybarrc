@@ -1,0 +1,55 @@
+#!/bin/zsh
+PLUGIN_DIR="$CONFIG_DIR/plugins"
+
+# Sylveon palette (0xAARRGGBB)
+BAR=0xe61b1d2b
+ITEM=0xff24283b
+SKY=0xff8fd3fe
+PINK=0xfff7a8d0
+FUR=0xffeef1fb
+NAVY=0xff1b1d2b
+
+sketchybar --bar position=top height=36 color=$BAR blur_radius=30 \
+  corner_radius=12 margin=12 y_offset=6 shadow=off
+
+sketchybar --default \
+  icon.font="JetBrainsMono Nerd Font:Bold:15.0" \
+  label.font="JetBrainsMono Nerd Font:Bold:13.0" \
+  icon.color=$FUR label.color=$FUR \
+  background.color=$ITEM background.corner_radius=8 background.height=26 \
+  padding_left=4 padding_right=4 \
+  icon.padding_left=10 icon.padding_right=4 \
+  label.padding_left=4 label.padding_right=10
+
+# Little pink heart on the far left
+sketchybar --add item heart left \
+  --set heart icon=$'\uf004' icon.color=$PINK label.drawing=off \
+        background.drawing=off icon.padding_right=6
+
+# AeroSpace workspaces
+sketchybar --add event aerospace_workspace_change
+for sid in $(aerospace list-workspaces --all); do
+  sketchybar --add item space.$sid left \
+    --subscribe space.$sid aerospace_workspace_change \
+    --set space.$sid icon="$sid" label.drawing=off \
+          icon.padding_left=10 icon.padding_right=10 \
+          click_script="aerospace workspace $sid" \
+          script="$PLUGIN_DIR/aerospace.sh $sid"
+done
+
+# Focused app name
+sketchybar --add item front_app left \
+  --set front_app icon.drawing=off label.color=$PINK background.drawing=off \
+        script="$PLUGIN_DIR/front_app.sh" \
+  --subscribe front_app front_app_switched
+
+# Right side: clock, battery
+sketchybar --add item clock right \
+  --set clock update_freq=10 icon=$'\uf017' icon.color=$PINK \
+        script="$PLUGIN_DIR/clock.sh"
+
+sketchybar --add item battery right \
+  --set battery update_freq=120 icon.color=$SKY script="$PLUGIN_DIR/battery.sh" \
+  --subscribe battery system_woke power_source_change
+
+sketchybar --update

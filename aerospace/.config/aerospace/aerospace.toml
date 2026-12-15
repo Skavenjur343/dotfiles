@@ -1,6 +1,10 @@
 start-at-login = true
 after-startup-command = [
-  'exec-and-forget borders active_color=0xff8fd3fe inactive_color=0xff3a3f5e width=5.0'
+  'exec-and-forget /opt/homebrew/bin/borders active_color=0xff8fd3fe inactive_color=0xff3a3f5e width=5.0'
+]
+
+exec-on-workspace-change = ['/bin/bash', '-c',
+  '/opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE'
 ]
 
 enable-normalization-flatten-containers = true
@@ -19,7 +23,7 @@ inner.vertical   = 12
 outer.left   = 12
 outer.right  = 12
 outer.bottom = 12
-outer.top    = 12
+outer.top    = 54
 
 [mode.main.binding]
 alt-enter = 'exec-and-forget open -n /Applications/kitty.app'
