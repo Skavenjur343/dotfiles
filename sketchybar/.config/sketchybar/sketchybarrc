@@ -9,14 +9,14 @@ PINK=0xfff7a8d0
 FUR=0xffeef1fb
 NAVY=0xff1b1d2b
 
-sketchybar --bar position=top height=36 color=$BAR blur_radius=30 \
-  corner_radius=12 margin=12 y_offset=6 shadow=off
+sketchybar --bar position=top height=40 color=$BAR blur_radius=30 \
+  corner_radius=12 margin=12 y_offset=6 shadow=off padding_left=4
 
 sketchybar --default \
   icon.font="JetBrainsMono Nerd Font:Bold:15.0" \
   label.font="JetBrainsMono Nerd Font:Bold:13.0" \
   icon.color=$FUR label.color=$FUR \
-  background.color=$ITEM background.corner_radius=8 background.height=26 \
+  background.color=$ITEM background.corner_radius=8 background.height=28 \
   padding_left=4 padding_right=4 \
   icon.padding_left=10 icon.padding_right=4 \
   label.padding_left=4 label.padding_right=10
@@ -26,8 +26,8 @@ sketchybar --add item sprite left \
   --set sprite icon.drawing=off label.drawing=off \
         background.drawing=on background.color=0x00000000 \
         background.image="$CONFIG_DIR/icons/sylveon.png" \
-        background.image.scale=0.25 \
-        width=34 padding_right=6
+        background.image.scale=0.5 \
+        width=36 padding_left=0 padding_right=14
 
 # AeroSpace workspaces
 sketchybar --add event aerospace_workspace_change
