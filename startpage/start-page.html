@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>~ home</title>
+<style>
+  /* ---------- Sylveon palette ---------- */
+  :root {
+    --bg: #1b1d2b; --bg-deep: #16182a; --card: #24283b; --line: #2c3048;
+    --fur: #eef1fb; --muted: #8a91b4; --faint: #6b7394;
+    --sky: #8fd3fe; --pink: #f7a8d0; --lilac: #c8b6ff; --mint: #a6e8c8; --cream: #ffe3a3;
+    --font: 'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: radial-gradient(ellipse at 15% 0%, #8fd3fe18, transparent 55%),
+                radial-gradient(ellipse at 85% 100%, #f7a8d018, transparent 55%), var(--bg);
+    color: var(--fur); font-family: var(--font);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  #sparkles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  main { position: relative; z-index: 1; width: min(760px, 90vw); text-align: center; }
+
+  .greeting { color: var(--pink); font-size: 18px; letter-spacing: 0.04em; }
+  .clock { color: var(--sky); font-size: clamp(64px, 11vw, 112px); font-weight: 700; line-height: 1.05; margin-top: 6px; }
+  .clock .colon { color: var(--pink); animation: blink 2s steps(1) infinite; }
+  .date { color: var(--muted); font-size: 15px; margin-top: 4px; }
+
+  form { margin: 34px auto 0; position: relative; }
+  form .icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--faint); }
+  #q {
+    width: 100%; padding: 15px 18px 15px 46px; border-radius: 14px;
+    background: var(--card); border: 1.5px solid var(--line); color: var(--fur);
+    font: 15px var(--font); outline: none; transition: border-color .2s, box-shadow .2s;
+  }
+  #q::placeholder { color: var(--faint); }
+  #q:focus { border-color: var(--sky); box-shadow: 0 0 0 4px #8fd3fe22; }
+  #q:focus + .hint { opacity: 0; }
+  .hint { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--faint); font-size: 12px; transition: opacity .2s; }
+
+  .groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; text-align: left; }
+  .group { background: #24283bcc; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .group h2 { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: lowercase; margin-bottom: 10px; }
+  .group a {
+    display: flex; align-items: center; gap: 10px; padding: 6px 8px; margin: 0 -8px;
+    color: var(--fur); text-decoration: none; font-size: 14px; border-radius: 8px;
+    transition: background .15s, color .15s, transform .15s;
+  }
+  .group a .i { width: 18px; text-align: center; color: var(--muted); transition: color .15s; }
+  .group a:hover { background: var(--line); color: var(--pink); transform: translateX(3px); }
+  .group a:hover .i { color: var(--pink); }
+
+  #sprite {
+    position: fixed; right: 4vw; bottom: 4vh; width: 120px; z-index: 1;
+    image-rendering: pixelated; filter: drop-shadow(0 6px 14px #8fd3fe33);
+    animation: bob 3.2s ease-in-out infinite;
+  }
+  .footer { margin-top: 26px; color: var(--faint); font-size: 12px; }
+  .footer span { color: var(--pink); }
+
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes blink { 50% { opacity: 0.35; } }
+  @media (prefers-reduced-motion: reduce) { #sprite, .clock .colon { animation: none; } }
+  @media (max-width: 640px) { .groups { grid-template-columns: 1fr; } #sprite { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="sparkles"></canvas>
+
+<main>
+  <div class="greeting" id="greeting"></div>
+  <div class="clock" id="clock"></div>
+  <div class="date" id="date"></div>
+
+  <form id="search">
+    <span class="icon">&#xf002;</span>
+    <input id="q" autocomplete="off" spellcheck="false" placeholder="search or type a url">
+    <span class="hint">press /</span>
+  </form>
+
+  <div class="groups" id="groups"></div>
+  <div class="footer"><span>&#xf004;</span> have a good one</div>
+</main>
+
+<!-- Put your own sprite PNG next to this file, named sylveon.png -->
+<img id="sprite" src="sylveon.png" alt="" onerror="this.remove()">
+
+<script>
+  /* ================= EDIT ME ================= */
+  const NAME = 'Matthew';
+  const SEARCH = 'https://www.google.com/search?q=';   // or 'https://duckduckgo.com/?q='
+
+  // Icons are Nerd Font codes (search them at nerdfonts.com/cheat-sheet)
+  const GROUPS = [
+    { title: 'uni', color: 'var(--sky)', links: [
+      { name: 'Uni portal',  icon: '', url: 'https://example.com' },   // replace with your uni portal
+      { name: 'Timetable',   icon: '', url: 'https://example.com' },   // replace
+      { name: 'Uni email',   icon: '', url: 'https://outlook.office.com' },
+    ]},
+    { title: 'dev', color: 'var(--pink)', links: [
+      { name: 'GitHub',      icon: '', url: 'https://github.com/Skavenjur343' },
+      { name: 'dotfiles',    icon: '', url: 'https://github.com/Skavenjur343/dotfiles' },
+      { name: 'r/unixporn',  icon: '', url: 'https://www.reddit.com/r/unixporn/' },
+    ]},
+    { title: 'chill', color: 'var(--lilac)', links: [
+      { name: 'YouTube',     icon: '', url: 'https://www.youtube.com' },
+      { name: 'Spotify',     icon: '', url: 'https://open.spotify.com' },
+      { name: 'Twitch',      icon: '', url: 'https://www.twitch.tv' },
+    ]},
+  ];
+  /* =========================================== */
+
+  // Links
+  const groupsEl = document.getElementById('groups');
+  for (const g of GROUPS) {
+    const div = document.createElement('div');
+    div.className = 'group';
+    const h = document.createElement('h2');
+    h.textContent = '  ' + g.title;
+    h.style.color = g.color;
+    div.appendChild(h);
+    for (const l of g.links) {
+      const a = document.createElement('a');
+      a.href = l.url;
+      a.innerHTML = '<span class="i"></span><span class="t"></span>';
+      a.querySelector('.i').textContent = l.icon;
+      a.querySelector('.t').textContent = l.name;
+      div.appendChild(a);
+    }
+    groupsEl.appendChild(div);
+  }
+
+  // Clock, date, greeting
+  const pad = n => String(n).padStart(2, '0');
+  function tick() {
+    const d = new Date(), h = d.getHours();
+    document.getElementById('clock').innerHTML = pad(h) + '<span class="colon">:</span>' + pad(d.getMinutes());
+    document.getElementById('date').textContent =
+      d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).toLowerCase();
+    const part = h < 5 ? 'still up' : h < 12 ? 'good morning' : h < 18 ? 'good afternoon' : 'good evening';
+    document.getElementById('greeting').textContent = part + ', ' + NAME.toLowerCase();
+  }
+  tick(); setInterval(tick, 1000);
+
+  // Search: URLs open directly, anything else is searched
+  const q = document.getElementById('q');
+  document.getElementById('search').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = q.value.trim();
+    if (!v) return;
+    const looksLikeUrl = /^(https?:\/\/|localhost)/.test(v) || (/^[^\s]+\.[a-z]{2,}(\/\S*)?$/i.test(v));
+    location.href = looksLikeUrl ? (/^https?:\/\//.test(v) ? v : 'https://' + v) : SEARCH + encodeURIComponent(v);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+    if (e.key === 'Escape') q.blur();
+  });
+
+  // Twinkling pixel sparkles
+  const c = document.getElementById('sparkles'), ctx = c.getContext('2d');
+  const colors = ['#8fd3fe', '#f7a8d0', '#c8b6ff'];
+  let stars = [];
+  function resize() {
+    c.width = innerWidth * devicePixelRatio; c.height = innerHeight * devicePixelRatio;
+    stars = Array.from({ length: Math.round(innerWidth * innerHeight / 14000) }, () => ({
+      x: Math.random() * c.width, y: Math.random() * c.height,
+      s: (Math.random() < 0.8 ? 2 : 3) * devicePixelRatio,
+      col: colors[Math.floor(Math.random() * colors.length)],
+      p: Math.random() * Math.PI * 2, sp: 0.4 + Math.random() * 0.8,
+    }));
+  }
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function draw(t) {
+    ctx.clearRect(0, 0, c.width, c.height);
+    for (const s of stars) {
+      ctx.globalAlpha = still ? 0.45 : 0.15 + 0.55 * (0.5 + 0.5 * Math.sin(t / 1000 * s.sp + s.p));
+      ctx.fillStyle = s.col;
+      ctx.fillRect(Math.round(s.x), Math.round(s.y), s.s, s.s);
+    }
+    if (!still) requestAnimationFrame(draw);
+  }
+  addEventListener('resize', resize);
+  resize(); requestAnimationFrame(draw);
+</script>
+</body>
+</html>
