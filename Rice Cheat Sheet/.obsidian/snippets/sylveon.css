@@ -1,0 +1,48 @@
+/* Shiny Sylveon — Obsidian snippet */
+.theme-dark {
+  --background-primary: #1b1d2b;
+  --background-primary-alt: #181a27;
+  --background-secondary: #181a27;
+  --background-secondary-alt: #16182a;
+  --background-modifier-border: #2c3048;
+  --background-modifier-hover: #24283b;
+  --background-modifier-active-hover: #2c3048;
+
+  --text-normal: #eef1fb;
+  --text-muted: #8a91b4;
+  --text-faint: #6b7394;
+  --text-accent: #f7a8d0;
+  --text-accent-hover: #ffc4e1;
+  --text-selection: #8fd3fe33;
+
+  --interactive-accent: #f7a8d0;
+  --interactive-accent-hover: #ffc4e1;
+  --color-accent: #f7a8d0;
+
+  --h1-color: #f7a8d0;
+  --h2-color: #8fd3fe;
+  --h3-color: #c8b6ff;
+  --h4-color: #a6e8c8;
+  --h5-color: #ffe3a3;
+  --h6-color: #9ce6f0;
+
+  --link-color: #8fd3fe;
+  --link-color-hover: #b5e3ff;
+  --link-external-color: #9ce6f0;
+  --link-unresolved-color: #ff8fa3;
+
+  --tag-color: #f7a8d0;
+  --tag-background: #f7a8d022;
+  --tag-background-hover: #f7a8d033;
+
+  --code-background: #16182a;
+  --code-normal: #eef1fb;
+  --blockquote-border-color: #8fd3fe;
+  --checkbox-color: #f7a8d0;
+  --checkbox-border-color: #8fd3fe;
+  --text-highlight-bg: #ffe3a355;
+
+  --graph-node: #8fd3fe;
+  --graph-node-focused: #f7a8d0;
+  --graph-line: #2c3048;
+}
