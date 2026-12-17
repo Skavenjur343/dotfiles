@@ -35,3 +35,6 @@
 fastfetch          # system info + Sylveon logo
 source ~/.zshrc    # reload shell config
 ```
+
+## Pasting commands
+`setopt interactive_comments` (in `.zshrc`) lets pasted lines starting with `#` act as comments instead of giving `command not found: #`.

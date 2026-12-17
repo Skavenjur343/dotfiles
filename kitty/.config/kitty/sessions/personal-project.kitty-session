@@ -1,0 +1,5 @@
+new_tab project
+layout splits
+cd ~/Documents/Uni/Programs/Year 3/Full Year/Personal Project
+launch --title main
+launch --title shell --location=vsplit --bias=35

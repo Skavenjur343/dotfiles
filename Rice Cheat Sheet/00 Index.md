@@ -1,4 +1,4 @@
-# Rice cheat sheet
+- [ ] # Rice cheat sheet
 
 Quick reference for every shortcut and command in the setup.
 

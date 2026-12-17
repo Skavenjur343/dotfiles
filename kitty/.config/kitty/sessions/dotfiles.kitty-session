@@ -1,0 +1,5 @@
+new_tab dotfiles
+layout splits
+cd ~/dotfiles
+launch --title shell
+launch --title git --location=vsplit zsh -ic 'git status; exec zsh'

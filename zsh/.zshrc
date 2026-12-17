@@ -29,3 +29,4 @@ alias cat='bat --paging=never --theme=ansi'
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6b7394'
 source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+setopt interactive_comments
